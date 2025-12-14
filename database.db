@@ -1,0 +1,46 @@
+
+-- Ride Sharing Database
+CREATE DATABASE IF NOT EXISTS ridesharing;
+USE ridesharing;
+
+-- Users table
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    user_type ENUM('driver','passenger')
+);
+
+-- Vehicles table
+CREATE TABLE vehicles (
+    vehicle_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    vehicle_number VARCHAR(20),
+    vehicle_type VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Rides table
+CREATE TABLE rides (
+    ride_id INT AUTO_INCREMENT PRIMARY KEY,
+    driver_id INT,
+    source VARCHAR(100),
+    destination VARCHAR(100),
+    ride_date DATE,
+    ride_time TIME,
+    seats_available INT,
+    fare DECIMAL(10,2),
+    FOREIGN KEY (driver_id) REFERENCES users(user_id)
+);
+
+-- Bookings table
+CREATE TABLE bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    ride_id INT,
+    passenger_id INT,
+    booking_date DATE,
+    status VARCHAR(20),
+    FOREIGN KEY (ride_id) REFERENCES rides(ride_id),
+    FOREIGN KEY (passenger_id) REFERENCES users(user_id)
+);
